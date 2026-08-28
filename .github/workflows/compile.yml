@@ -1,0 +1,39 @@
+name: Compile Src
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@v7.0.0
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.0.10
+        with:
+          version: 11
+
+      - name: Install dependencies
+        run: |
+          pnpm install
+
+      - name: Compile
+        run: |
+          pnpm run build
+
+      - name: Upload Executable
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: dist-latest
+          path: dist/
