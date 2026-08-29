@@ -4,19 +4,35 @@ type f_reqstr = (chr: string) => void;
 type f_noptuple = [f_noparam, f_noparam, f_noparam];
 
 interface SAction {
-  ".": f_noptuple,
-  "\\": f_noptuple,
-  "/": f_noptuple,
+  ".": f_noptuple;
+  "\\": f_noptuple;
+  "/": f_noptuple;
   otherwise: [f_reqstr, f_reqstr, f_reqstr]
 }
 
 export default class Ssdot {
   residue: string;
   stat: 0 | 1 | 2;
+  private syntax_allowed: {
+    ".": boolean,
+    "\\": boolean,
+    "/": boolean
+  }
 
-  constructor() {
+  constructor({
+    allow_backslash = true,
+    allow_slash = true
+  }: {
+    allow_backslash?: boolean,
+    allow_slash?: boolean,
+  } = {}) {
     this.residue = "";
     this.stat = 0;
+    this.syntax_allowed = {
+      ".": true, // Core feature
+      "\\": allow_backslash,
+      "/": allow_slash
+    }
   }
 
   run(code: string): string {
@@ -46,8 +62,10 @@ export default class Ssdot {
     code.split("").forEach((ch: string) => {
       switch (ch) {
         case ".": case "\\": case "/":
-          action[ch][this.stat]();
-          break;
+          if (this.syntax_allowed[ch]) {
+            action[ch][this.stat]();
+            break;
+          }
         default:
           action.otherwise[this.stat](ch);
           break;
