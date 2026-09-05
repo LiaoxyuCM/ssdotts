@@ -21,15 +21,17 @@ export default class Ssdot {
 
   constructor({
     allow_backslash = true,
-    allow_slash = true
+    allow_slash = true,
+    output_without_dot = false
   }: {
     allow_backslash?: boolean,
     allow_slash?: boolean,
+    output_without_dot?: boolean
   } = {}) {
     this.residue = "";
     this.stat = 0;
     this.syntax_allowed = {
-      ".": true, // Core feature
+      ".": !output_without_dot, // Core feature
       "\\": allow_backslash,
       "/": allow_slash
     }
@@ -71,6 +73,10 @@ export default class Ssdot {
           break;
       }
     });
+    if (!(this.syntax_allowed["."])) {
+      result += this.residue;
+      this.residue = "";
+    }
     return result;
   }
 }

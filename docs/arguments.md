@@ -5,15 +5,19 @@
 ```ts
   constructor({
     allow_backslash = true,
-    allow_slash = true
+    allow_slash = true,
+    output_without_dot = false
   }: {
     allow_backslash?: boolean,
     allow_slash?: boolean,
+    output_without_dot?: boolean
   } = {})
 ```
 
 其中, `allow_backslash` 或 `allow_slash` 若设置为`false`, 则
 反斜杠 或 斜杠 会失去他们原有的特殊功能, 成为普通字符
+
+`output_without_dot`舍去`.`的特殊功能, 但是输出会直奔`result`而非`residue`
 
 ### 读取属性和调用方法
 

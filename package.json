@@ -5,14 +5,17 @@
   "main": "src/ssdot.ts",
   "scripts": {
     "test": "tsc && ts-node test/index.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "vite:build": "vite build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "terser": "^5.51.2",
     "ts-node": "^10.9.2",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "^8.2.2"
   }
 }
