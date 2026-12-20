@@ -1,5 +1,5 @@
 {
-  "name": "ssdot",
+  "name": "@liaoxyucm/ssdot",
   "version": "1.2.0",
   "description": "",
   "main": "src/ssdot.ts",
